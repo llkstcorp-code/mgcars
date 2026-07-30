@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="100%" stop-color="#000"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="url(#bg)" stroke="#2a2a2a" stroke-width="1"/>
+  <!-- M -->
+  <path d="M 40 130 L 40 70 L 55 70 L 72 105 L 89 70 L 104 70 L 104 130 L 92 130 L 92 92 L 78 122 L 66 122 L 52 92 L 52 130 Z"
+        fill="#fff" transform="skewX(-8)"/>
+  <!-- G -->
+  <path d="M 130 70 Q 108 70 108 100 Q 108 130 130 130 Q 152 130 152 108 L 152 98 L 130 98 L 130 108 L 140 108 Q 140 118 130 118 Q 120 118 120 100 Q 120 82 130 82 Q 138 82 140 90 L 152 88 Q 148 70 130 70 Z"
+        fill="#E30613" transform="skewX(-8)"/>
+  <!-- CARS -->
+  <text x="100" y="160" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif"
+        font-size="20" font-weight="900" fill="#E30613" letter-spacing="4">CARS</text>
+</svg>

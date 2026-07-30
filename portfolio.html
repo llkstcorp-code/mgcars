@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio — MG Cars</title>
+  <meta name="description" content="Portfólio das interfaces do site MG Cars — previews desktop e mobile de cada página.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #050505;
+      --bg-1: #0a0a0a;
+      --bg-2: #111111;
+      --bg-3: #171717;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --red: #E30613;
+      --red-hi: #ff2033;
+      --red-glow: rgba(227, 6, 19, 0.35);
+      --text: #ffffff;
+      --text-muted: #a8a8a8;
+      --text-subtle: #6a6a6a;
+      --font-display: 'Bebas Neue', 'Impact', sans-serif;
+      --font-heading: 'Oswald', 'Inter', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* ==================== NAV ==================== */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 5, 5, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img { width: 36px; height: 36px; }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: 2px;
+    }
+    .logo-text .accent { color: var(--red); }
+    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .nav-links a {
+      padding: 8px 14px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-radius: 6px;
+      transition: color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--red);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -8px var(--red-glow);
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      padding: 120px 0 80px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(1200px 500px at 20% 0%, rgba(227, 6, 19, 0.18), transparent 60%),
+        radial-gradient(900px 400px at 90% 30%, rgba(227, 6, 19, 0.08), transparent 60%);
+      z-index: -1;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+      z-index: -1;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 24px;
+    }
+    .eyebrow::before {
+      content: ''; width: 32px; height: 2px; background: var(--red);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+    .hero h1 .accent { color: var(--red); }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.7;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--text);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .stat-num .accent { color: var(--red); }
+    .stat-label {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; }
+      .stat-num { font-size: 1.9rem; }
+    }
+
+    /* ==================== SECTION ==================== */
+    .section { padding: 96px 0; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 56px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .section-head h2 .accent { color: var(--red); }
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 420px;
+      font-size: 1rem;
+    }
+    @media (max-width: 720px) {
+      .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+
+    /* ==================== PROJECT / MOCKUP ==================== */
+    .project {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+    .project-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .project-header .meta { flex: 1; min-width: 0; }
+    .project-index {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--red);
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+      line-height: 1;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .project-desc {
+      color: var(--text-muted);
+      max-width: 560px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      max-width: 320px;
+      justify-content: flex-end;
+    }
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .tag.red {
+      color: var(--red);
+      border-color: rgba(227, 6, 19, 0.4);
+      background: rgba(227, 6, 19, 0.08);
+    }
+    @media (max-width: 900px) {
+      .project-header { flex-direction: column; gap: 24px; }
+      .project-tags { justify-content: flex-start; max-width: none; }
+    }
+
+    /* Mockups grid */
+    .mockups {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .mockups { grid-template-columns: 1fr; place-items: center; gap: 48px; }
+    }
+
+    /* -------- Desktop mockup -------- */
+    .device-desktop {
+      width: 100%;
+      background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow:
+        0 40px 80px -30px rgba(0, 0, 0, 0.9),
+        0 20px 40px -20px rgba(227, 6, 19, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+    .device-desktop:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 50px 100px -30px rgba(0, 0, 0, 1),
+        0 30px 60px -20px rgba(227, 6, 19, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .browser-bar {
+      display: flex; align-items: center; gap: 12px;
+      height: 40px;
+      padding: 0 16px;
+      background: #141414;
+      border-bottom: 1px solid var(--border);
+    }
+    .browser-dots { display: flex; gap: 7px; }
+    .browser-dots span {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #333;
+    }
+    .browser-dots span:nth-child(1) { background: #ff5f57; }
+    .browser-dots span:nth-child(2) { background: #febc2e; }
+    .browser-dots span:nth-child(3) { background: #28c840; }
+    .browser-url {
+      flex: 1;
+      display: flex; align-items: center; gap: 8px;
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-family: 'SF Mono', Menlo, monospace;
+    }
+    .browser-url svg { width: 12px; height: 12px; color: var(--text-subtle); flex-shrink: 0; }
+    .browser-url .path { color: var(--text-muted); }
+
+    .desktop-frame {
+      position: relative;
+      width: 100%;
+      /* 16:10-ish preview window */
+      aspect-ratio: 16 / 10;
+      background: #000;
+      overflow: hidden;
+    }
+    .desktop-frame iframe {
+      position: absolute; top: 0; left: 0;
+      width: 1440px;
+      height: 900px;
+      border: 0;
+      transform-origin: top left;
+      /* scaled via JS to fit width */
+    }
+
+    /* -------- Phone mockup -------- */
+    .device-phone {
+      position: relative;
+      width: 280px;
+      aspect-ratio: 9 / 19.5;
+      background: #0a0a0a;
+      border: 8px solid #1a1a1a;
+      border-radius: 40px;
+      padding: 10px;
+      box-shadow:
+        0 40px 80px -20px rgba(0, 0, 0, 0.9),
+        0 20px 40px -20px rgba(227, 6, 19, 0.25),
+        inset 0 0 0 1.5px #2a2a2a,
+        inset 0 2px 4px rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s var(--ease);
+    }
+    .device-phone:hover { transform: translateY(-4px) rotate(-1deg); }
+    .device-phone::before {
+      /* Dynamic Island */
+      content: '';
+      position: absolute;
+      top: 16px; left: 50%;
+      transform: translateX(-50%);
+      width: 82px; height: 24px;
+      background: #000;
+      border-radius: 999px;
+      z-index: 3;
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%; height: 100%;
+      background: #000;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+    .phone-screen iframe {
+      position: absolute; top: 0; left: 0;
+      width: 390px;
+      height: 100%;
+      border: 0;
+      transform-origin: top left;
+    }
+
+    /* Iframe loading state */
+    .loading {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+      color: var(--text-subtle);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.5s var(--ease);
+      pointer-events: none;
+    }
+    .loading.hidden { opacity: 0; }
+
+    /* Device links */
+    .device-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s var(--ease);
+    }
+    .device-link:hover { color: var(--red); }
+    .device-link svg { width: 14px; height: 14px; }
+
+    .device-caption {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+    .device-caption svg { width: 14px; height: 14px; color: var(--red); }
+
+    .device-wrap { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+    .device-wrap.phone-wrap { align-items: center; }
+    .device-wrap.phone-wrap .device-caption,
+    .device-wrap.phone-wrap .device-link { align-self: center; }
+
+    /* ==================== TECH STACK ==================== */
+    .tech {
+      background:
+        linear-gradient(180deg, transparent 0%, rgba(227, 6, 19, 0.03) 100%),
+        var(--bg-1);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .tech-item {
+      padding: 32px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .tech-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(227, 6, 19, 0.5);
+      background: #1e1e1e;
+    }
+    .tech-icon {
+      width: 44px; height: 44px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(227, 6, 19, 0.12);
+      color: var(--red);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .tech-icon svg { width: 22px; height: 22px; }
+    .tech-item h4 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .tech-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--bg-1);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-inner p {
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: color 0.2s var(--ease);
+    }
+    .footer-links a:hover { color: var(--red); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="MG Cars">
+        <span class="logo-text">MG<span class="accent">CARS</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="estoque.html">Estoque</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="portfolio.html" class="active">Portfólio</a></li>
+      </ul>
+      <a href="#projetos" class="nav-cta">Ver projetos</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Portfólio · Interfaces</span>
+      <h1>
+        Todas as telas.<br>
+        <span class="accent">Desktop e mobile.</span>
+      </h1>
+      <p class="hero-sub">
+        Uma vitrine completa das quatro páginas que compõem o site da MG Cars,
+        renderizadas ao vivo em molduras de navegador e celular. Passe o mouse para interagir.
+      </p>
+
+      <div class="stats">
+        <div>
+          <div class="stat-num">04<span class="accent">.</span></div>
+          <span class="stat-label">Páginas</span>
+        </div>
+        <div>
+          <div class="stat-num">08<span class="accent">.</span></div>
+          <span class="stat-label">Previews</span>
+        </div>
+        <div>
+          <div class="stat-num">100<span class="accent">%</span></div>
+          <span class="stat-label">Responsivo</span>
+        </div>
+        <div>
+          <div class="stat-num">0<span class="accent">kb</span></div>
+          <span class="stat-label">Frameworks</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROJETOS -->
+  <main id="projetos">
+
+    <!-- PROJECT 1: HOME -->
+    <section class="project reveal">
+      <div class="container">
+        <div class="project-header">
+          <div class="meta">
+            <div class="project-index">01 / HOME</div>
+            <h3 class="project-title">Página Inicial</h3>
+            <p class="project-desc">
+              Hero cinematográfico com foto de veículo, categorias em grid, destaques da semana,
+              seção "Por que MG", banner de financiamento, depoimentos e rodapé completo.
+              Toda a proposta de valor da revenda em uma rolagem.
+            </p>
+          </div>
+          <div class="project-tags">
+            <span class="tag red">Landing page</span>
+            <span class="tag">Hero fullscreen</span>
+            <span class="tag">Grid dinâmico</span>
+            <span class="tag">CTA duplo</span>
+          </div>
+        </div>
+
+        <div class="mockups">
+          <!-- Desktop -->
+          <div class="device-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Desktop · 1440×900
+            </div>
+            <div class="device-desktop">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  mgcars.com.br<span class="path">/</span>
+                </div>
+              </div>
+              <div class="desktop-frame">
+                <div class="loading">CARREGANDO PREVIEW…</div>
+                <iframe src="index.html" title="Home desktop" loading="lazy" scrolling="no" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="index.html" target="_blank">
+              Abrir página real
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <!-- Phone -->
+          <div class="device-wrap phone-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+              Mobile · 390px
+            </div>
+            <div class="device-phone">
+              <div class="phone-screen">
+                <div class="loading">…</div>
+                <iframe src="index.html" title="Home mobile" loading="lazy" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="index.html" target="_blank">iPhone preview</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 2: ESTOQUE -->
+    <section class="project reveal">
+      <div class="container">
+        <div class="project-header">
+          <div class="meta">
+            <div class="project-index">02 / ESTOQUE</div>
+            <h3 class="project-title">Catálogo de Veículos</h3>
+            <p class="project-desc">
+              Listagem completa com filtros por categoria, marca, ano, preço e câmbio.
+              Ordenação, busca em tempo real e cards de veículo com foto, preço e tags de destaque.
+              Query string amigável para linkar buscas.
+            </p>
+          </div>
+          <div class="project-tags">
+            <span class="tag red">Catálogo</span>
+            <span class="tag">Filtros</span>
+            <span class="tag">Busca</span>
+            <span class="tag">Ordenação</span>
+          </div>
+        </div>
+
+        <div class="mockups">
+          <div class="device-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Desktop · 1440×900
+            </div>
+            <div class="device-desktop">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  mgcars.com.br<span class="path">/estoque</span>
+                </div>
+              </div>
+              <div class="desktop-frame">
+                <div class="loading">CARREGANDO PREVIEW…</div>
+                <iframe src="estoque.html" title="Estoque desktop" loading="lazy" scrolling="no" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="estoque.html" target="_blank">
+              Abrir página real
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="device-wrap phone-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+              Mobile · 390px
+            </div>
+            <div class="device-phone">
+              <div class="phone-screen">
+                <div class="loading">…</div>
+                <iframe src="estoque.html" title="Estoque mobile" loading="lazy" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="estoque.html" target="_blank">iPhone preview</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 3: VEICULO -->
+    <section class="project reveal">
+      <div class="container">
+        <div class="project-header">
+          <div class="meta">
+            <div class="project-index">03 / DETALHE</div>
+            <h3 class="project-title">Página do Veículo</h3>
+            <p class="project-desc">
+              Ficha completa com galeria de fotos, especificações, opcionais, calculadora
+              de parcelas e CTA direto para WhatsApp. Layout otimizado para converter visita em contato.
+            </p>
+          </div>
+          <div class="project-tags">
+            <span class="tag red">Product page</span>
+            <span class="tag">Galeria</span>
+            <span class="tag">Simulador</span>
+            <span class="tag">WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="mockups">
+          <div class="device-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Desktop · 1440×900
+            </div>
+            <div class="device-desktop">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  mgcars.com.br<span class="path">/veiculo?id=civic-touring-2022</span>
+                </div>
+              </div>
+              <div class="desktop-frame">
+                <div class="loading">CARREGANDO PREVIEW…</div>
+                <iframe src="veiculo.html?id=civic-touring-2022" title="Veículo desktop" loading="lazy" scrolling="no" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="veiculo.html?id=civic-touring-2022" target="_blank">
+              Abrir página real
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="device-wrap phone-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+              Mobile · 390px
+            </div>
+            <div class="device-phone">
+              <div class="phone-screen">
+                <div class="loading">…</div>
+                <iframe src="veiculo.html?id=civic-touring-2022" title="Veículo mobile" loading="lazy" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="veiculo.html?id=civic-touring-2022" target="_blank">iPhone preview</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 4: CONTATO -->
+    <section class="project reveal">
+      <div class="container">
+        <div class="project-header">
+          <div class="meta">
+            <div class="project-index">04 / CONTATO</div>
+            <h3 class="project-title">Fale com a MG</h3>
+            <p class="project-desc">
+              Formulário de contato com validação, atalhos para WhatsApp e telefone,
+              mapa de localização e informações da revenda. A ponte final entre o cliente e a compra.
+            </p>
+          </div>
+          <div class="project-tags">
+            <span class="tag red">Formulário</span>
+            <span class="tag">Validação</span>
+            <span class="tag">Mapa</span>
+            <span class="tag">Multi-canal</span>
+          </div>
+        </div>
+
+        <div class="mockups">
+          <div class="device-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Desktop · 1440×900
+            </div>
+            <div class="device-desktop">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  mgcars.com.br<span class="path">/contato</span>
+                </div>
+              </div>
+              <div class="desktop-frame">
+                <div class="loading">CARREGANDO PREVIEW…</div>
+                <iframe src="contato.html" title="Contato desktop" loading="lazy" scrolling="no" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="contato.html" target="_blank">
+              Abrir página real
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="device-wrap phone-wrap">
+            <div class="device-caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+              Mobile · 390px
+            </div>
+            <div class="device-phone">
+              <div class="phone-screen">
+                <div class="loading">…</div>
+                <iframe src="contato.html" title="Contato mobile" loading="lazy" onload="this.previousElementSibling.classList.add('hidden')"></iframe>
+              </div>
+            </div>
+            <a class="device-link" href="contato.html" target="_blank">iPhone preview</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TECH STACK -->
+  <section class="section tech">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Sob o capô</span>
+          <h2>Construído com <span class="accent">o essencial</span></h2>
+        </div>
+        <p>Zero frameworks pesados, HTML/CSS/JS puros. Rápido, leve e fácil de manter.</p>
+      </div>
+
+      <div class="tech-grid reveal">
+        <div class="tech-item">
+          <div class="tech-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h4>HTML5 semântico</h4>
+          <p>Estrutura acessível, SEO-friendly, com meta-tags e microdados prontos para indexação.</p>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h4>Design system</h4>
+          <p>Variáveis CSS, tipografia consistente (Bebas Neue + Oswald + Inter) e paleta preta/vermelha unificada.</p>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h4>Mobile-first</h4>
+          <p>Grid responsivo com breakpoints em 720px, 860px e 1080px. Menu hambúrguer e toque otimizado.</p>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h4>JavaScript vanilla</h4>
+          <p>Filtros de estoque, calculadora de parcelas e renderização dinâmica sem dependências externas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 MG Cars · Portfólio de interfaces</p>
+      <div class="footer-links">
+        <a href="index.html">Site oficial</a>
+        <a href="estoque.html">Estoque</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Ajusta a escala dos iframes desktop para caber no container mantendo o layout de 1440px
+    function scaleDesktopIframes() {
+      document.querySelectorAll('.desktop-frame').forEach(frame => {
+        const iframe = frame.querySelector('iframe');
+        if (!iframe) return;
+        const w = frame.clientWidth;
+        const scale = w / 1440;
+        iframe.style.transform = `scale(${scale})`;
+        // Ajusta altura absoluta para o aspect ratio pintar tudo
+        const h = frame.clientHeight;
+        iframe.style.height = `${h / scale}px`;
+      });
+    }
+    // Ajusta a escala dos iframes phone (390 lógico → largura real do phone-screen)
+    function scalePhoneIframes() {
+      document.querySelectorAll('.phone-screen').forEach(screen => {
+        const iframe = screen.querySelector('iframe');
+        if (!iframe) return;
+        const w = screen.clientWidth;
+        const scale = w / 390;
+        iframe.style.transform = `scale(${scale})`;
+        const h = screen.clientHeight;
+        iframe.style.height = `${h / scale}px`;
+      });
+    }
+    function scaleAll() { scaleDesktopIframes(); scalePhoneIframes(); }
+    window.addEventListener('load', scaleAll);
+    window.addEventListener('resize', scaleAll);
+    // scale after fonts settle
+    setTimeout(scaleAll, 200);
+    setTimeout(scaleAll, 800);
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Fallback: esconde overlay de loading se onload não disparar em iframes que já cachearam
+    setTimeout(() => {
+      document.querySelectorAll('.loading').forEach(el => el.classList.add('hidden'));
+    }, 3500);
+  </script>
+</body>
+</html>
